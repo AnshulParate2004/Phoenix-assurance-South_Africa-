@@ -1,0 +1,71 @@
+\contentsline {chapter}{\numberline {1}Use Case 1: AI Risk Assessment in Underwriting}{4}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Business Scenario}{4}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Desired Outcomes}{4}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Benchmark Platforms}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}External Reference}{5}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Target Architecture}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Eight Stages}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Foundation and Feedback}{6}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Motor Underwriting Flow (Simplified)}{6}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Design Principles for Africa}{7}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Platform Research and Workflows}{8}{chapter.3}%
+\contentsline {section}{\numberline {3.1}FRISS}{8}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Shift Technology}{8}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Guidewire}{8}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Duck Creek Technologies}{9}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Earnix}{9}{section.3.5}%
+\contentsline {section}{\numberline {3.6}hyperexponential (hx)}{9}{section.3.6}%
+\contentsline {section}{\numberline {3.7}DataRobot Insurance AI}{10}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Platform Comparison}{11}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Comparison Matrix}{11}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Workflow Summary (One Line Each)}{11}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Recommended Layering for Phoenix}{11}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Phoenix Assurance Approach}{12}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Executive Summary}{12}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Business Objectives}{12}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Phoenix Motor Underwriting Workflow}{12}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Risk Bands and Human-in-the-Loop}{12}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Phased Build vs.\ Buy}{12}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Phase 1 (Months 1--4)}{12}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Phase 2 (Months 5--9)}{13}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Phase 3 (Months 10--18)}{13}{subsection.5.5.3}%
+\contentsline {section}{\numberline {5.6}Compliance (South Africa)}{13}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Pilot Design}{13}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Next Steps}{14}{section.5.8}%
+\contentsline {chapter}{\numberline {6}Technical Approach Documentation}{15}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Executive Summary}{15}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Problem Statement}{15}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Target Architecture}{16}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Eight-Stage Model}{16}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Stage-to-Implementation Mapping}{16}{subsection.6.3.2}%
+\contentsline {section}{\numberline {6.4}Technology Stack}{16}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Backend}{16}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Frontend}{17}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}AI / Decisioning (Phase 1)}{17}{subsection.6.4.3}%
+\contentsline {section}{\numberline {6.5}Backend Technical Design}{17}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Project Structure}{17}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}Underwriting Pipeline}{18}{subsection.6.5.2}%
+\contentsline {subsection}{\numberline {6.5.3}Data Model}{18}{subsection.6.5.3}%
+\contentsline {subsection}{\numberline {6.5.4}Risk Routing Logic}{18}{subsection.6.5.4}%
+\contentsline {subsection}{\numberline {6.5.5}REST API Summary}{18}{subsection.6.5.5}%
+\contentsline {subsection}{\numberline {6.5.6}Configuration}{18}{subsection.6.5.6}%
+\contentsline {section}{\numberline {6.6}Frontend Technical Design}{19}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Project Structure}{19}{subsection.6.6.1}%
+\contentsline {subsection}{\numberline {6.6.2}Routes}{19}{subsection.6.6.2}%
+\contentsline {subsection}{\numberline {6.6.3}API Integration}{19}{subsection.6.6.3}%
+\contentsline {section}{\numberline {6.7}Security, Compliance, and Governance}{20}{section.6.7}%
+\contentsline {subsection}{\numberline {6.7.1}South African Regulatory Alignment}{20}{subsection.6.7.1}%
+\contentsline {subsection}{\numberline {6.7.2}Security (Phase 1 $\rightarrow $ Production)}{20}{subsection.6.7.2}%
+\contentsline {section}{\numberline {6.8}Deployment Architecture}{20}{section.6.8}%
+\contentsline {subsection}{\numberline {6.8.1}Local Development}{20}{subsection.6.8.1}%
+\contentsline {subsection}{\numberline {6.8.2}Recommended Production Topology}{20}{subsection.6.8.2}%
+\contentsline {section}{\numberline {6.9}Phased Delivery Roadmap}{21}{section.6.9}%
+\contentsline {subsection}{\numberline {6.9.1}Phase 1 --- Foundation (Months 1--4) --- MVP}{21}{subsection.6.9.1}%
+\contentsline {subsection}{\numberline {6.9.2}Phase 2 --- Scale (Months 5--9)}{21}{subsection.6.9.2}%
+\contentsline {subsection}{\numberline {6.9.3}Phase 3 --- Maturity (Months 10--18)}{21}{subsection.6.9.3}%
+\contentsline {section}{\numberline {6.10}Integration Points (Future)}{21}{section.6.10}%
+\contentsline {section}{\numberline {6.11}Testing Strategy}{22}{section.6.11}%
+\contentsline {section}{\numberline {6.12}Document Map}{22}{section.6.12}%
+\contentsline {section}{\numberline {6.13}Glossary}{22}{section.6.13}%
+\contentsline {chapter}{\numberline {A}Document Map}{24}{appendix.A}%
+\contentsline {chapter}{\numberline {B}References}{25}{appendix.B}%

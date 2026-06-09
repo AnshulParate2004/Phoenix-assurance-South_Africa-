@@ -1,0 +1,29 @@
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Use Case 1 outcome targets}}{4}{table.1.1}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Legend: GW = Guidewire, DC = Duck Creek, Ex = Earnix, DR = DataRobot. Stars indicate relative strength.}}{11}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Hybrid build vs.\ buy recommendation}}{11}{table.4.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Illustrative thresholds (subject to actuarial sign-off)}}{13}{table.5.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Document control}}{15}{table.6.1}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Phase 1 MVP components}}{15}{table.6.2}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Architecture stage mapping}}{16}{table.6.3}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Backend stack}}{17}{table.6.4}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces Frontend stack}}{17}{table.6.5}%
+\contentsline {table}{\numberline {6.6}{\ignorespaces Phase 1 AI/decisioning}}{17}{table.6.6}%
+\contentsline {table}{\numberline {6.7}{\ignorespaces Database entities}}{18}{table.6.7}%
+\contentsline {table}{\numberline {6.8}{\ignorespaces Risk routing thresholds (configurable via \texttt {.env})}}{18}{table.6.8}%
+\contentsline {table}{\numberline {6.9}{\ignorespaces REST API endpoints}}{19}{table.6.9}%
+\contentsline {table}{\numberline {6.10}{\ignorespaces Frontend routes}}{19}{table.6.10}%
+\contentsline {table}{\numberline {6.11}{\ignorespaces Regulatory controls}}{20}{table.6.11}%
+\contentsline {table}{\numberline {6.12}{\ignorespaces Security evolution}}{20}{table.6.12}%
+\contentsline {table}{\numberline {6.13}{\ignorespaces Production hosting}}{21}{table.6.13}%
+\contentsline {table}{\numberline {6.14}{\ignorespaces Future integrations}}{22}{table.6.14}%
+\contentsline {table}{\numberline {6.15}{\ignorespaces Testing pyramid}}{22}{table.6.15}%
+\contentsline {table}{\numberline {6.16}{\ignorespaces Related documentation}}{22}{table.6.16}%
+\contentsline {table}{\numberline {6.17}{\ignorespaces Glossary}}{23}{table.6.17}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

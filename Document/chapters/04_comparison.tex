@@ -1,0 +1,52 @@
+\chapter{Platform Comparison}
+
+\section{Comparison Matrix}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Criterion} & \textbf{FRISS} & \textbf{Shift} & \textbf{GW} & \textbf{DC} & \textbf{Ex} & \textbf{hx} & \textbf{DR} \\
+\midrule
+Primary role & Trust & Decision & Core & Core+AI & Price+UW & UW+Price & ML \\
+Risk scoring & $\star\star\star\star\star$ & $\star\star\star\star\star$ & $\star\star\star\star$ & $\star\star\star\star$ & $\star\star\star\star$ & $\star\star\star\star$ & $\star\star\star\star$ \\
+Premium pricing & $\star\star$ & $\star\star$ & $\star\star\star\star\star$ & $\star\star\star\star$ & $\star\star\star\star\star$ & $\star\star\star\star\star$ & $\star\star\star\star$ \\
+Fraud detection & $\star\star\star\star\star$ & $\star\star\star\star\star$ & $\star\star\star$ & $\star\star\star\star$ & $\star\star$ & $\star\star\star$ & $\star\star\star\star$ \\
+Full PAS & --- & --- & Yes & Yes & --- & --- & --- \\
+Phoenix fit (layer) & High & High & Ref. & Ref. & High & Med. & High \\
+\bottomrule
+\end{tabular}
+\caption{Legend: GW = Guidewire, DC = Duck Creek, Ex = Earnix, DR = DataRobot. Stars indicate relative strength.}
+\end{table}
+
+\section{Workflow Summary (One Line Each)}
+
+\begin{itemize}
+    \item \textbf{FRISS:} Application $\rightarrow$ enrich $\rightarrow$ score $\rightarrow$ STP / review / reject $\rightarrow$ explain $\rightarrow$ bind
+    \item \textbf{Shift:} Event $\rightarrow$ IDN enrich $\rightarrow$ AI score $\rightarrow$ triage $\rightarrow$ case or STP $\rightarrow$ core API
+    \item \textbf{Guidewire:} Submission $\rightarrow$ ingest / triage / clear $\rightarrow$ partner screen $\rightarrow$ rate $\rightarrow$ bind
+    \item \textbf{Duck Creek:} Quote $\rightarrow$ agentic intake $\rightarrow$ intelligence score $\rightarrow$ rate $\rightarrow$ bind
+    \item \textbf{Earnix:} Data $\rightarrow$ UW rules + price models $\rightarrow$ simulate $\rightarrow$ deploy $\rightarrow$ monitor
+    \item \textbf{hx:} Submission $\rightarrow$ triage $\rightarrow$ Python price $\rightarrow$ decision rules $\rightarrow$ portfolio feedback
+    \item \textbf{DataRobot:} Train $\rightarrow$ deploy API $\rightarrow$ score at quote $\rightarrow$ BRMS thresholds $\rightarrow$ PAS
+\end{itemize}
+
+\section{Recommended Layering for Phoenix}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Phoenix Layer} & \textbf{Strategy} & \textbf{Benchmark} \\
+\midrule
+Document intelligence & Build / integrate & Shift, Guidewire agents \\
+Fraud / trust gate & Buy (integrate) & FRISS or Shift \\
+Risk score (motor) & Build (ML) & DataRobot patterns \\
+Premium price & Buy or build & Earnix or internal + DataRobot \\
+Core workflow & Existing PAS & Guidewire / Duck Creek (reference) \\
+Governance & Build (mandatory) & Duck Creek RAI, Guidewire XAI \\
+\bottomrule
+\end{tabular}
+\caption{Hybrid build vs.\ buy recommendation}
+\end{table}

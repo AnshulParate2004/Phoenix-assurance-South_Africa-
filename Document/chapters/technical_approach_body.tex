@@ -1,0 +1,558 @@
+% Full LaTeX body — mirrors Document/Technical_Approach_Documentation.md
+\chapter{Technical Approach Documentation}
+
+\noindent\textbf{Use Case 1: AI Risk Assessment in Motor Underwriting}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+Version & 1.0 \\
+Date & May 2026 \\
+Owner & Phoenix Assurance Digital \& Underwriting \\
+Status & Phase 1 --- Foundation (implemented) \\
+\bottomrule
+\end{tabular}
+\caption{Document control}
+\end{table}
+
+\section{Executive Summary}
+
+Phoenix Assurance South Africa is implementing an \textbf{AI-powered motor underwriting platform} that scores risk, detects fraud patterns, recommends premium pricing, and routes applications to straight-through processing (STP) or human review. The solution follows an \textbf{eight-stage architecture} (inputs $\rightarrow$ document intelligence $\rightarrow$ AI decision engine $\rightarrow$ human-in-the-loop $\rightarrow$ core workflow $\rightarrow$ integration $\rightarrow$ analytics $\rightarrow$ outcomes) with a secure data foundation and continuous learning loop.
+
+\textbf{Implementation status:} A working \textbf{Phase 1 MVP} exists:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Component} & \textbf{Path} & \textbf{Stack} \\
+\midrule
+Backend API & \texttt{Backend/} & FastAPI, SQLAlchemy, SQLite/PostgreSQL \\
+Frontend UI & \texttt{Frontend/} & Vite, React, TypeScript, Tailwind \\
+Business plan & \texttt{Plan/} & Strategy \& phasing \\
+Platform research & \texttt{Research/} & Benchmark vendor workflows \\
+Formal report & \texttt{Document/} & LaTeX PDF \\
+\bottomrule
+\end{tabular}
+\caption{Phase 1 MVP components}
+\end{table}
+
+\textbf{Design principle:} Own core decisioning IP (risk score, pricing, routing); integrate best-of-breed for fraud (FRISS/Shift), OCR, and PAS in later phases.
+
+\section{Problem Statement}
+
+When a customer applies for motor insurance, Phoenix must:
+
+\begin{enumerate}
+    \item Validate applicant and vehicle data (including SA ID, POPIA consent)
+    \item Enrich with internal claims/policy history
+    \item Compute a composite \textbf{risk score (0--100)} with \textbf{explainability}
+    \item Detect \textbf{fraud / misrepresentation} signals
+    \item Recommend \textbf{technical and commercial premium} (ZAR)
+    \item \textbf{Route} to STP bind, underwriter review, or fraud investigation
+    \item \textbf{Audit} every decision for compliance and model governance
+\end{enumerate}
+
+\textbf{Target KPIs (pilot):} median quote $<$ 2 minutes for STP; $\geq$ 40\% STP rate; zero regulatory complaints; 30\% reduction in underwriter handling time.
+
+\section{Target Architecture}
+
+\subsection{Eight-Stage Model}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.35cm,
+    stage/.style={rectangle, draw, rounded corners, minimum height=0.65cm, font=\scriptsize, align=center},
+    foundation/.style={ellipse, draw, dashed, font=\scriptsize, align=center},
+    arrow/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[stage] (s1) {1. Input\\Sources};
+\node[stage, right=of s1] (s2) {2. Document\\Intelligence};
+\node[stage, right=of s2] (s3) {3. AI Decision\\Engine};
+\node[stage, right=of s3] (s4) {4. Human-in-\\the-Loop};
+\node[stage, right=of s4] (s5) {5. Core\\Workflow};
+\node[stage, below=1.1cm of s3] (s6) {6. Enterprise\\Integration};
+\node[stage, left=of s6] (s7) {7. Analytics \&\\Governance};
+\node[stage, right=of s6] (s8) {8. Business\\Outcomes};
+\node[foundation, below=1.4cm of s6] (df) {Data Foundation};
+\draw[arrow] (s1) -- (s2) -- (s3) -- (s4) -- (s5);
+\draw[arrow] (s5) -- (s6) -- (s7);
+\draw[arrow] (s6) -- (s8);
+\draw[arrow, dashed] (s7) to[bend left=25] node[above, font=\tiny]{Feedback} (s3);
+\draw[dashed] (df) -- (s1);
+\draw[dashed] (df) -- (s3);
+\draw[dashed] (df) -- (s7);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Stage-to-Implementation Mapping}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}clp{3.8cm}p{3.5cm}@{}}
+\toprule
+\textbf{St.} & \textbf{Capability} & \textbf{Phase 1} & \textbf{Future} \\
+\midrule
+1 & Input sources & \texttt{POST /api/v1/applications} & Broker portal, mobile SDK \\
+2 & Document intelligence & Mock OCR stub & Azure/AWS OCR \\
+3 & AI decision engine & Python rules + scoring & ML, DataRobot, Earnix \\
+4 & Human-in-the-loop & Workbench API + UI & SIU case management \\
+5 & Core workflow & STP bind via PAS stub & Live PolicyCenter \\
+6 & Enterprise integration & REST API, PAS mock & CRM, WhatsApp, ERP \\
+7 & Analytics \& governance & KPI endpoint, audit logs & Grafana, drift detection \\
+8 & Outcomes & Dashboard metrics & Portfolio steering \\
+\bottomrule
+\end{tabular}
+\caption{Architecture stage mapping}
+\end{table}
+
+\section{Technology Stack}
+
+\subsection{Backend}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llp{5.5cm}@{}}
+\toprule
+\textbf{Layer} & \textbf{Technology} & \textbf{Rationale} \\
+\midrule
+API framework & FastAPI & Async, OpenAPI/Swagger, type-safe \\
+ORM & SQLAlchemy 2.x (async) & Mature, PostgreSQL-ready \\
+Validation & Pydantic v2 & Request/response schemas \\
+Database (dev) & SQLite + aiosqlite & Zero-config local dev \\
+Database (prod) & PostgreSQL & Enterprise standard \\
+Auth (Phase 1) & API key (\texttt{X-API-Key}) & Simple; replace with OAuth2/JWT \\
+Server & Uvicorn & ASGI production server \\
+\bottomrule
+\end{tabular}
+\caption{Backend stack}
+\end{table}
+
+\textbf{Not used in Phase 1:} LangChain, LangGraph --- the pipeline is \textbf{deterministic orchestration} (\texttt{underwriting\_pipeline.py}). Agentic layers may be added in Phase 2 for investigation assistance.
+
+\subsection{Frontend}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llp{5.5cm}@{}}
+\toprule
+\textbf{Layer} & \textbf{Technology} & \textbf{Rationale} \\
+\midrule
+Build tool & Vite 6 & Fast HMR, proxy to API \\
+UI library & React 18 + TypeScript & Industry standard \\
+Routing & React Router 6 & SPA navigation \\
+Data fetching & TanStack Query & Caching, refetch, loading states \\
+Styling & Tailwind CSS 3 & Matches revenue-navigator UX \\
+Motion & Framer Motion & Dashboard card animations \\
+Notifications & Sonner & Toast feedback \\
+Icons & Lucide React & Consistent icon set \\
+\bottomrule
+\end{tabular}
+\caption{Frontend stack}
+\end{table}
+
+\textbf{UI/UX reference:} \texttt{Renewal-Upsell-Advisor/revenue-navigator} --- neo-brutalist cards, black borders, offset shadows, collapsible sidebar.
+
+\subsection{AI / Decisioning (Phase 1)}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Component} & \textbf{Approach} \\
+\midrule
+Risk scoring & Weighted composite: territory, experience, claims, mileage, NCB, fraud \\
+Fraud detection & Rule-based signals; FRISS/Shift integration planned \\
+Pricing & Actuarial base rate $\times$ risk multipliers $\times$ commercial loadings \\
+Routing & Configurable \texttt{RISK\_THRESHOLD\_STP}, \texttt{RISK\_THRESHOLD\_INVESTIGATION} \\
+Explainability & JSON factors with impact and weight per assessment \\
+\bottomrule
+\end{tabular}
+\caption{Phase 1 AI/decisioning}
+\end{table}
+
+\section{Backend Technical Design}
+
+\subsection{Project Structure}
+
+\begin{lstlisting}[language=Python,caption={Backend directory layout (abbreviated)}]
+Backend/
+  app/
+    main.py, config.py
+    api/routes/     # health, applications, workbench, analytics
+    core/           # database, security
+    models/         # entities, enums
+    schemas/        # Pydantic DTOs
+    services/       # validation, risk, fraud, pricing, pipeline
+  scripts/seed_demo.py
+  requirements.txt
+\end{lstlisting}
+
+\subsection{Underwriting Pipeline}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.4cm,
+    actor/.style={rectangle, draw, minimum width=1.6cm, minimum height=0.55cm, font=\scriptsize, align=center},
+    arrow/.style={-{Stealth[length=1.5mm]}, font=\tiny}
+]
+\node[actor] (c) {Client};
+\node[actor, right=0.6cm of c] (api) {API};
+\node[actor, right=0.6cm of api] (val) {Validation};
+\node[actor, right=0.6cm of val] (risk) {Risk/Fraud};
+\node[actor, right=0.6cm of risk] (price) {Pricing};
+\node[actor, right=0.6cm of price] (route) {Route};
+\node[actor, below=0.8cm of route] (pas) {PAS / DB};
+\draw[arrow] (c) -- node[above]{assess} (api);
+\draw[arrow] (api) -- (val) -- (risk) -- (price) -- (route);
+\draw[arrow] (route) -- (pas);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Orchestrator:} \texttt{app/services/underwriting\_pipeline.py} $\rightarrow$ \texttt{run\_assessment()}
+
+\textbf{Input integrity:} SHA-256 hash of application payload stored as \texttt{input\_hash} on each assessment.
+
+\subsection{Data Model}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Table} & \textbf{Purpose} \\
+\midrule
+\texttt{motor\_applications} & Applicant, vehicle, channel, status \\
+\texttt{application\_documents} & Uploaded docs + extracted JSON \\
+\texttt{risk\_assessments} & Score, band, routing, premium, explanations \\
+\texttt{underwriter\_decisions} & Approve/decline/refer with reason codes \\
+\texttt{audit\_logs} & Immutable event trail \\
+\bottomrule
+\end{tabular}
+\caption{Database entities}
+\end{table}
+
+\subsection{Risk Routing Logic}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Condition} & \textbf{Band} & \textbf{Action} & \textbf{Status} \\
+\midrule
+score $<$ 30 (default) & Low & \texttt{stp\_bind} & \texttt{issued} \\
+$30 \leq$ score $<$ 70 & Medium & \texttt{underwriter\_review} & \texttt{pending\_review} \\
+score $\geq$ 70 or fraud $\geq$ 60 & High & \texttt{fraud\_investigation} & \texttt{pending\_investigation} \\
+\bottomrule
+\end{tabular}
+\caption{Risk routing thresholds (configurable via \texttt{.env})}
+\end{table}
+
+\subsection{REST API Summary}
+
+\noindent Base URL: \url{http://localhost:8000/api/v1} \\
+Auth: Header \texttt{X-API-Key: <API\_KEY>} \\
+OpenAPI: \url{http://localhost:8000/docs}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llp{5.5cm}@{}}
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\
+\midrule
+GET & \texttt{/health} & Service health \\
+POST & \texttt{/applications} & Create motor application \\
+GET & \texttt{/applications} & List applications \\
+GET & \texttt{/applications/\{id\}} & Detail + assessment \\
+POST & \texttt{/applications/\{id\}/documents} & Upload document \\
+POST & \texttt{/applications/\{id\}/assess} & Run full pipeline \\
+GET & \texttt{/workbench/queue} & Review queue \\
+POST & \texttt{/workbench/\{id\}/decide} & Underwriter decision \\
+GET & \texttt{/analytics/kpis} & Dashboard KPIs \\
+\bottomrule
+\end{tabular}
+\caption{REST API endpoints}
+\end{table}
+
+\subsection{Configuration}
+
+\begin{lstlisting}[caption={Backend environment variables (\texttt{.env.example})}]
+DATABASE_URL=sqlite+aiosqlite:///./phoenix_underwriting.db
+RISK_THRESHOLD_STP=30
+RISK_THRESHOLD_INVESTIGATION=70
+MODEL_VERSION=risk-motor-v1.0.0
+PRICING_MODEL_VERSION=pricing-motor-v1.0.0
+API_KEY=phoenix-dev-key-change-me
+FRISS_API_URL=          # Phase 2
+PAS_API_URL=            # Phase 2
+\end{lstlisting}
+
+\section{Frontend Technical Design}
+
+\subsection{Project Structure}
+
+\begin{lstlisting}[caption={Frontend directory layout (abbreviated)}]
+Frontend/
+  src/
+    App.tsx
+    components/layout/   # AppLayout, AppSidebar, TopBar
+    components/ui/       # Button, Card, MetricCard
+    lib/api/client.ts
+    pages/               # Dashboard, Applications, Workbench
+  vite.config.ts         # Proxy /api -> :8000
+\end{lstlisting}
+
+\subsection{Routes}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llp{4.5cm}@{}}
+\toprule
+\textbf{Path} & \textbf{Component} & \textbf{Backend calls} \\
+\midrule
+\texttt{/} & Landing & --- \\
+\texttt{/app} & Dashboard & \texttt{GET /analytics/kpis} \\
+\texttt{/app/applications} & Applications & \texttt{GET /applications} \\
+\texttt{/app/applications/new} & NewApplication & \texttt{POST /applications}, assess \\
+\texttt{/app/applications/:id} & ApplicationDetail & \texttt{GET /applications/\{id\}} \\
+\texttt{/app/workbench} & Workbench & queue + decide \\
+\texttt{/app/analytics} & Analytics & \texttt{GET /analytics/kpis} \\
+\bottomrule
+\end{tabular}
+\caption{Frontend routes}
+\end{table}
+
+\subsection{API Integration}
+
+\begin{itemize}
+    \item Development: Vite proxy forwards \texttt{/api/*} to \texttt{http://127.0.0.1:8000}
+    \item API key: \texttt{VITE\_API\_KEY} in \texttt{.env}
+    \item Error handling: TanStack Query + Sonner toasts
+\end{itemize}
+
+\section{Security, Compliance, and Governance}
+
+\subsection{South African Regulatory Alignment}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Requirement} & \textbf{Technical control} \\
+\midrule
+POPIA & Mandatory \texttt{popia\_consent}; data minimization \\
+TCF / FAIS & Decline/refer with \texttt{reason\_code}; explanations \\
+Fairness & Explainability payload; future bias monitoring \\
+Audit & \texttt{audit\_logs}; model version + input hash \\
+\bottomrule
+\end{tabular}
+\caption{Regulatory controls}
+\end{table}
+
+\subsection{Security (Phase 1 $\rightarrow$ Production)}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Area} & \textbf{Phase 1} & \textbf{Production} \\
+\midrule
+Authentication & API key & OAuth2 / JWT + RBAC \\
+Transport & HTTP (dev) & HTTPS/TLS \\
+Secrets & \texttt{.env} & Key Vault / Secrets Manager \\
+CORS & Open in debug & Restricted origins \\
+ID validation & SA ID (relaxed in debug) & Strict + document match \\
+\bottomrule
+\end{tabular}
+\caption{Security evolution}
+\end{table}
+
+\section{Deployment Architecture}
+
+\subsection{Local Development}
+
+\begin{lstlisting}[language=bash,caption={Local run commands}]
+# Backend
+cd Backend && pip install -r requirements.txt
+python scripts/seed_demo.py
+uvicorn app.main:app --reload --port 8000
+
+# Frontend
+cd Frontend && npm install && npm run dev
+# http://localhost:5173
+\end{lstlisting}
+
+\subsection{Recommended Production Topology}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.5cm and 0.8cm,
+    box/.style={rectangle, draw, rounded corners, minimum width=2.2cm, minimum height=0.6cm, font=\scriptsize, align=center},
+    db/.style={cylinder, draw, shape border rotate=90, aspect=0.25, minimum height=0.8cm, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2mm]}}
+]
+\node[box] (web) {Web / Broker};
+\node[box, below=of web] (cdn) {CDN / Static};
+\node[box, right=1.2cm of web] (gw) {API Gateway};
+\node[box, below=of gw] (be) {FastAPI};
+\node[db, below=of be] (pg) {PostgreSQL};
+\node[box, right=1.2cm of be] (pas) {PAS / FRISS};
+\draw[arrow] (web) -- (cdn);
+\draw[arrow] (web) -- (gw) -- (be) -- (pg);
+\draw[arrow] (be) -- (pas);
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Component} & \textbf{Suggested platform} \\
+\midrule
+Frontend & Azure Static Web Apps / S3 + CloudFront \\
+Backend & Azure App Service / AWS ECS / Kubernetes \\
+Database & Azure Database for PostgreSQL \\
+Secrets & Key Vault \\
+Monitoring & Application Insights / Datadog \\
+\bottomrule
+\end{tabular}
+\caption{Production hosting}
+\end{table}
+
+\section{Phased Delivery Roadmap}
+
+\subsection{Phase 1 --- Foundation (Months 1--4) --- MVP}
+
+\begin{itemize}[label=\checkmark]
+    \item FastAPI underwriting API
+    \item Rule-based risk, fraud, pricing engines
+    \item STP routing + workbench
+    \item Audit logging + KPIs
+    \item React workbench UI
+\end{itemize}
+\begin{itemize}[label=$\square$]
+    \item PostgreSQL migration
+    \item Real OCR integration
+\end{itemize}
+
+\subsection{Phase 2 --- Scale (Months 5--9)}
+
+\begin{itemize}
+    \item FRISS or Shift fraud pilot
+    \item Earnix or internal pricing optimization
+    \item Underwriter workbench enhancements
+    \item Broker portal embedding
+    \item OAuth2 authentication
+\end{itemize}
+
+\subsection{Phase 3 --- Maturity (Months 10--18)}
+
+\begin{itemize}
+    \item Model drift monitoring + quarterly retrain
+    \item Data lake + ETL
+    \item Cross-line expansion (home, commercial)
+    \item Optional LangGraph agents for investigation
+    \item Core PAS modernization assessment
+\end{itemize}
+
+\section{Integration Points (Future)}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llp{5cm}@{}}
+\toprule
+\textbf{System} & \textbf{Interface} & \textbf{Purpose} \\
+\midrule
+PAS & REST webhook & Policy bind, endorsements \\
+FRISS & REST (PolicyCenter pattern) & Trust score at quote \\
+Shift & REST + IDN & Fraud network signals \\
+Earnix & REST & Combined pricing + UW rules \\
+OCR & Azure Form Recognizer & ID, licence, registration \\
+CRM & REST & Customer comms \\
+WhatsApp & Business API & Status notifications \\
+\bottomrule
+\end{tabular}
+\caption{Future integrations}
+\end{table}
+
+All external calls sit \textbf{behind adapter modules} (e.g.\ \texttt{pas\_integration.py}, future \texttt{friss\_integration.py}) to avoid vendor lock-in at the API surface.
+
+\section{Testing Strategy}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Level} & \textbf{Scope} & \textbf{Tooling} \\
+\midrule
+Unit & Validation, scoring, pricing, routing & pytest \\
+Integration & API routes + DB & pytest + httpx \\
+E2E & Submit $\rightarrow$ assess $\rightarrow$ bind & Playwright / UI \\
+Actuarial & Score distribution, premium bands & Jupyter \\
+Compliance & Explainability review & Manual checklist \\
+\bottomrule
+\end{tabular}
+\caption{Testing pyramid}
+\end{table}
+
+\textbf{Seed script:} \texttt{Backend/scripts/seed\_demo.py} --- three profiles (low / medium / high risk).
+
+\section{Document Map}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Document} & \textbf{Location} \\
+\midrule
+This technical approach & \texttt{Document/Technical\_Approach\_Documentation.tex} \\
+Markdown source & \texttt{Document/Technical\_Approach\_Documentation.md} \\
+Business approach & \texttt{Plan/Phoenix\_AI\_Motor\_Underwriting\_Approach.md} \\
+Platform research & \texttt{Research/01--08\_*.md} \\
+Consolidated report & \texttt{Document/main.tex} \\
+Backend README & \texttt{Backend/README.md} \\
+Frontend README & \texttt{Frontend/README.md} \\
+\bottomrule
+\end{tabular}
+\caption{Related documentation}
+\end{table}
+
+\section{Glossary}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Term} & \textbf{Definition} \\
+\midrule
+STP & Straight-through processing --- auto-bind without human touch \\
+NCB & No-claims bonus \\
+PAS & Policy Administration System \\
+SIU & Special Investigation Unit \\
+POPIA & Protection of Personal Information Act (South Africa) \\
+TCF & Treating Customers Fairly \\
+\bottomrule
+\end{tabular}
+\caption{Glossary}
+\end{table}
+
+\vfill
+\noindent\small\textit{End of document --- Phoenix Assurance South Africa, Use Case 1}

@@ -1,0 +1,29 @@
+% Standalone LaTeX — full Technical Approach Documentation
+% Compile: pdflatex Technical_Approach_Documentation.tex (twice)
+\documentclass[11pt,a4paper]{report}
+
+\input{preamble}
+
+\title{%
+  \textbf{Phoenix Assurance South Africa}\\[0.5em]
+  \large Technical Approach Documentation\\[0.3em]
+  \large Use Case 1: AI Risk Assessment in Motor Underwriting
+}
+\author{Digital \& Underwriting Programme}
+\date{May 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document describes the complete technical approach for Phoenix Assurance's AI-powered motor underwriting platform: eight-stage architecture, technology stack, backend and frontend design, REST API, security and POPIA compliance, deployment topology, phased roadmap, integration points, and testing strategy. It reflects the implemented Phase 1 MVP (\texttt{Backend/} + \texttt{Frontend/}).
+\end{abstract}
+
+\tableofcontents
+\listoftables
+\clearpage
+
+\input{chapters/technical_approach_body}
+
+\end{document}

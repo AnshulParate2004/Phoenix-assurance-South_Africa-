@@ -1,0 +1,35 @@
+\contentsline {chapter}{\numberline {1}Technical Approach Documentation}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Executive Summary}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Problem Statement}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Target Architecture}{4}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Eight-Stage Model}{4}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Stage-to-Implementation Mapping}{4}{subsection.1.3.2}%
+\contentsline {section}{\numberline {1.4}Technology Stack}{4}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Backend}{4}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Frontend}{5}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}AI / Decisioning (Phase 1)}{5}{subsection.1.4.3}%
+\contentsline {section}{\numberline {1.5}Backend Technical Design}{5}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Project Structure}{5}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Underwriting Pipeline}{6}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3}Data Model}{6}{subsection.1.5.3}%
+\contentsline {subsection}{\numberline {1.5.4}Risk Routing Logic}{6}{subsection.1.5.4}%
+\contentsline {subsection}{\numberline {1.5.5}REST API Summary}{6}{subsection.1.5.5}%
+\contentsline {subsection}{\numberline {1.5.6}Configuration}{6}{subsection.1.5.6}%
+\contentsline {section}{\numberline {1.6}Frontend Technical Design}{7}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Project Structure}{7}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {1.6.2}Routes}{7}{subsection.1.6.2}%
+\contentsline {subsection}{\numberline {1.6.3}API Integration}{7}{subsection.1.6.3}%
+\contentsline {section}{\numberline {1.7}Security, Compliance, and Governance}{8}{section.1.7}%
+\contentsline {subsection}{\numberline {1.7.1}South African Regulatory Alignment}{8}{subsection.1.7.1}%
+\contentsline {subsection}{\numberline {1.7.2}Security (Phase 1 $\rightarrow $ Production)}{8}{subsection.1.7.2}%
+\contentsline {section}{\numberline {1.8}Deployment Architecture}{8}{section.1.8}%
+\contentsline {subsection}{\numberline {1.8.1}Local Development}{8}{subsection.1.8.1}%
+\contentsline {subsection}{\numberline {1.8.2}Recommended Production Topology}{8}{subsection.1.8.2}%
+\contentsline {section}{\numberline {1.9}Phased Delivery Roadmap}{9}{section.1.9}%
+\contentsline {subsection}{\numberline {1.9.1}Phase 1 --- Foundation (Months 1--4) --- MVP}{9}{subsection.1.9.1}%
+\contentsline {subsection}{\numberline {1.9.2}Phase 2 --- Scale (Months 5--9)}{9}{subsection.1.9.2}%
+\contentsline {subsection}{\numberline {1.9.3}Phase 3 --- Maturity (Months 10--18)}{9}{subsection.1.9.3}%
+\contentsline {section}{\numberline {1.10}Integration Points (Future)}{9}{section.1.10}%
+\contentsline {section}{\numberline {1.11}Testing Strategy}{10}{section.1.11}%
+\contentsline {section}{\numberline {1.12}Document Map}{10}{section.1.12}%
+\contentsline {section}{\numberline {1.13}Glossary}{10}{section.1.13}%

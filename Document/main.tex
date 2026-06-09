@@ -1,0 +1,67 @@
+% Phoenix Assurance South Africa
+% Use Case 1: AI Risk Assessment in Motor Underwriting
+% Compile: pdflatex main.tex (run twice for TOC)
+\documentclass[11pt,a4paper]{report}
+
+\input{preamble}
+
+\title{%
+  \textbf{Phoenix Assurance South Africa}\\[0.4em]
+  \large AI-Powered Motor Underwriting\\[0.2em]
+  \large Use Case 1: Risk Assessment, Platform Research, Implementation \& Technical Approach
+}
+\author{Digital \& Underwriting Programme}
+\date{May 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document consolidates research on seven industry platforms (FRISS, Shift Technology, Guidewire, Duck Creek Technologies, Earnix, hyperexponential, and DataRobot Insurance AI) in the context of \textbf{Use Case 1: AI Risk Assessment in Motor Underwriting}. It describes the target eight-stage architecture, platform workflows, comparative analysis, the Phoenix build-vs-buy approach, and the \textbf{Phase 1 technical implementation} (FastAPI backend and Vite/React frontend). Supporting markdown sources are in \texttt{Research/}, \texttt{Plan/}, \texttt{Backend/}, and \texttt{Frontend/}.
+\end{abstract}
+
+\tableofcontents
+\listoftables
+\clearpage
+
+\input{chapters/01_use_case}
+\input{chapters/02_architecture}
+\input{chapters/03_platforms}
+\input{chapters/04_comparison}
+\input{chapters/05_phoenix_approach}
+\input{chapters/06_technical_implementation}
+
+\appendix
+\chapter{Document Map}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Folder} & \textbf{Contents} \\
+\midrule
+\texttt{Research/} & Platform workflows (01--08), use case overview, architecture reference image \\
+\texttt{Plan/} & \texttt{Phoenix\_AI\_Motor\_Underwriting\_Approach.md} \\
+\texttt{Document/} & LaTeX report + \texttt{Technical\_Approach\_Documentation.md} \\
+\texttt{Backend/} & FastAPI motor underwriting API \\
+\texttt{Frontend/} & Vite/React underwriter UI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{References}
+
+\begin{itemize}
+    \item FRISS Trust Automation --- \url{https://www.friss.com/}
+    \item FRISS Underwriting Analytics --- \url{https://www.friss.com/products/risk-assessment-at-underwriting}
+    \item FRISS Enterprise Investigations Demo --- \url{https://vimeo.com/683742924}
+    \item Shift Technology --- \url{https://www.shift-technology.com/}
+    \item Guidewire UnderwritingCenter --- \url{https://www.guidewire.com/products/core-products/insurancesuite/underwritingcenter-insurance-underwriting-software}
+    \item Duck Creek Agentic AI --- \url{https://www.duckcreek.com/product/agentic-ai-platform/}
+    \item Earnix --- \url{https://earnix.com/}
+    \item hyperexponential --- \url{https://www.hyperexponential.com/}
+    \item DataRobot Insurance Settings --- \url{https://docs.datarobot.com/en/docs/reference/pred-ai-ref/insurance-settings.html}
+\end{itemize}
+
+\end{document}

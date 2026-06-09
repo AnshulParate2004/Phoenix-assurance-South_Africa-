@@ -1,0 +1,139 @@
+\chapter{Platform Research and Workflows}
+
+\section{FRISS}
+
+\textbf{Overview:} SaaS \emph{Trust Automation} for P\&C insurers. Screens applications, renewals, and claims for misrepresentation and fraud.
+
+\textbf{Workflow:}
+\begin{enumerate}[noitemsep]
+    \item Policy application or renewal triggers FRISS via API or connector
+    \item Enrichment from internal and external data sources
+    \item Predictive models produce FRISS Score and indicators
+    \item Decision against risk appetite: STP accept, underwriter review, or reject
+    \item Explanations returned for customer communication and audit
+    \item High-risk cases enter Enterprise Investigations workflow
+\end{enumerate}
+
+\textbf{Integrations:} Guidewire PolicyCenter and ClaimCenter; Duck Creek Policy and Claims (Content Exchange).
+
+\textbf{Phoenix relevance:} Best-fit \textbf{trust and fraud gate} before bind; not a full PAS or rater.
+
+\medskip
+\noindent\textit{Sources:} \url{https://www.friss.com/}, \url{https://www.friss.com/products/risk-assessment-at-underwriting}
+
+\section{Shift Technology}
+
+\textbf{Overview:} AI decisioning platform combining generative, agentic, and predictive AI with Insurance Data Network (IDN).
+
+\textbf{Workflow:}
+\begin{enumerate}[noitemsep]
+    \item Application or claim event ingested via API
+    \item IDN and insurer data enrichment
+    \item Predictive scoring plus generative summaries
+    \item Anomaly and fraud pattern detection with explainability
+    \item Triage: STP, standard review, or SIU investigation
+    \item Case management from referral to closure (claims; underwriting planned)
+\end{enumerate}
+
+\textbf{Phoenix relevance:} \textbf{Decision overlay} for fraud networks and document analysis; integrates with existing core systems.
+
+\medskip
+\noindent\textit{Sources:} \url{https://www.shift-technology.com/en-gb/solutions/fraud-risk}
+
+\section{Guidewire}
+
+\textbf{Overview:} Market-leading InsuranceSuite with UnderwritingCenter and PricingCenter.
+
+\textbf{Workflow:}
+\begin{enumerate}[noitemsep]
+    \item Submission ingestion (documents, ACORD, email)
+    \item AI extraction, enrichment, risk summary
+    \item Triage Agent vs.\ underwriting guidelines
+    \item Clearance Agent: broker license, sanctions, regulatory checks
+    \item Partner screening (e.g.\ FRISS) for trust score
+    \item PricingCenter rate calculation with explainable AI
+    \item Underwriter deal shaping or STP bind via PolicyCenter
+\end{enumerate}
+
+\textbf{Phoenix relevance:} \textbf{Reference architecture} for end-to-end commercial underwriting; high investment.
+
+\medskip
+\noindent\textit{Sources:} \url{https://www.guidewire.com/products/core-products/insurancesuite/underwritingcenter-insurance-underwriting-software}
+
+\section{Duck Creek Technologies}
+
+\textbf{Overview:} P\&C intelligent core with Agentic AI Platform and Duck Creek Intelligence.
+
+\textbf{Workflow:}
+\begin{enumerate}[noitemsep]
+    \item Quote or application in Duck Creek Policy
+    \item Agentic Underwriting Workbench: intake, triage, enrichment agents
+    \item Optional FRISS Underwriting Insights prefill
+    \item Intelligence layer: risk signals, fraud indicators, propensity scores
+    \item STP or underwriter review with explainable recommendations
+    \item Rating, bind, and customer communications
+    \item Governance: formal AI Risk Assessment per new capability
+\end{enumerate}
+
+\textbf{Phoenix relevance:} Model for \textbf{embedding AI in core workflows} and responsible AI governance.
+
+\medskip
+\noindent\textit{Sources:} \url{https://www.duckcreek.com/product/agentic-ai-platform/}
+
+\section{Earnix}
+
+\textbf{Overview:} Intelligent decisioning SaaS: Price-It, Underwrite-It, and Copilot (Alix).
+
+\textbf{Workflow:}
+\begin{enumerate}[noitemsep]
+    \item Application and claims data ingested into unified platform
+    \item Underwrite-It applies rules; Price-It calculates technical premium
+    \item Joint simulation of underwriting and pricing impact
+    \item Deployment to production via API (code-free promotion)
+    \item Real-time monitoring and re-rating on drift or market change
+\end{enumerate}
+
+\textbf{Phoenix relevance:} \textbf{Pricing and underwriting alignment} for motor portfolios.
+
+\medskip
+\noindent\textit{Sources:} \url{https://earnix.com/}
+
+\section{hyperexponential (hx)}
+
+\textbf{Overview:} Underwriting decision platform for specialty, commercial, and reinsurance.
+
+\textbf{Workflow:}
+\begin{enumerate}[noitemsep]
+    \item AI ingestion of broker submissions
+    \item Triage by appetite models
+    \item Python-based pricing in seconds with governance
+    \item Decision engine: referrals, rules, version control
+    \item Underwriting Agent supports complex risks
+    \item Portfolio intelligence feeds model improvement
+\end{enumerate}
+
+\textbf{Phoenix relevance:} Strong for \textbf{complex or commercial motor}; less critical for mass personal lines STP.
+
+\medskip
+\noindent\textit{Sources:} \url{https://www.hyperexponential.com/solutions/underwriters}
+
+\section{DataRobot Insurance AI}
+
+\textbf{Overview:} Enterprise ML platform with insurance exposure, offset, and business accelerators.
+
+\textbf{Workflow:}
+\begin{enumerate}[noitemsep]
+    \item Historical policies and claims used to train models
+    \item Configure exposure (policy-year weighting) and offset (residual modeling)
+    \item Validate models with prediction explanations
+    \item Deploy champion model to production API
+    \item Quote-time scoring; BRMS thresholds for STP / refer / decline
+    \item Monitor drift; retrain on new outcomes
+\end{enumerate}
+
+\textbf{Accelerators:} Fraud detection, claims triage (FNOL through maturity), technical pricing (pure premium to market premium).
+
+\textbf{Phoenix relevance:} \textbf{Core ML layer} for Phoenix-owned risk scores and pricing models.
+
+\medskip
+\noindent\textit{Sources:} \url{https://docs.datarobot.com/en/docs/reference/pred-ai-ref/insurance-settings.html}

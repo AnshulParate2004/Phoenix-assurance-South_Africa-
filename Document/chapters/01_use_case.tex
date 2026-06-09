@@ -1,0 +1,50 @@
+\chapter{Use Case 1: AI Risk Assessment in Underwriting}
+
+\section{Business Scenario}
+
+A customer applies for a \textbf{motor insurance policy}. The AI system must:
+
+\begin{enumerate}[noitemsep]
+    \item Analyze the customer profile (demographics, driving history, vehicle details)
+    \item Check historical claims (internal and industry data where available)
+    \item Evaluate risk indicators (location, vehicle type, usage, prior losses)
+    \item Detect suspicious patterns (misrepresentation, fraud, anomalies)
+    \item Recommend premium pricing (actuarially sound, market-aligned)
+    \item Assign a risk score (for straight-through processing vs.\ human review)
+\end{enumerate}
+
+\section{Desired Outcomes}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Dimension} & \textbf{Target} \\
+\midrule
+Speed & Near real-time quote for low-risk applicants \\
+Accuracy & Pricing aligned to true risk; reduced adverse selection \\
+Fraud / trust & Early detection of dishonest applicants \\
+Compliance & Explainable decisions, audit trails, fair treatment \\
+Operations & STP for majority; experts handle exceptions \\
+\bottomrule
+\end{tabular}
+\caption{Use Case 1 outcome targets}
+\end{table}
+
+\section{Benchmark Platforms}
+
+Phoenix identified seven vendors closest to the target capability:
+
+\begin{itemize}
+    \item \vendor{FRISS} --- Trust automation, real-time underwriting screening
+    \item \vendor{Shift Technology} --- AI decisioning layer (fraud, claims, underwriting)
+    \item \vendor{Guidewire} --- InsuranceSuite, UnderwritingCenter, PricingCenter
+    \item \vendor{Duck Creek Technologies} --- Insurance-native agentic AI in core workflows
+    \item \vendor{Earnix} --- Combined pricing and underwriting decisioning
+    \item \vendor{hyperexponential (hx)} --- Underwriting decision and pricing platform
+    \item \vendor{DataRobot Insurance AI} --- ML platform with insurance accelerators
+\end{itemize}
+
+\section{External Reference}
+
+The FRISS Enterprise Investigations demonstration (\url{https://vimeo.com/683742924}) illustrates investigation workflows for flagged high-risk cases after screening.

@@ -1,0 +1,51 @@
+\chapter{Target Architecture}
+
+The Phoenix target architecture comprises eight sequential stages plus a data foundation and continuous learning loop (see Research folder architecture diagram).
+
+\section{Eight Stages}
+
+\begin{enumerate}
+    \item \textbf{Input Sources} --- Applications, ID documents, broker data, historical policy and claims data, accident photos, invoices.
+    \item \textbf{Document Intelligence} --- OCR, classification, extraction, entity recognition, validation, language normalization.
+    \item \textbf{AI Decision Engine} --- Automated underwriting, fraud detection, risk scoring, anomaly detection, pricing recommendation, rules plus ML models; feature store; explainability and governance.
+    \item \textbf{Human-in-the-Loop} --- Low risk: straight-through processing; high risk: underwriter or claims investigator review with override capability.
+    \item \textbf{Core Insurance Workflow} --- Policy issuance, quotes, claim settlement, premium adjustment, customer communication.
+    \item \textbf{Enterprise Integration} --- PAS, claims, CRM, ERP, notifications, broker portal, API gateway.
+    \item \textbf{Analytics \& Governance} --- KPIs, fraud trends, loss ratio, model drift, compliance logs, RBAC.
+    \item \textbf{Business Outcomes} --- Faster underwriting, reduced fraud, better pricing, lower cost, improved CX, higher profitability.
+\end{enumerate}
+
+\section{Foundation and Feedback}
+
+\textbf{Data foundation:} Secure data lake, ETL, metadata management, data quality, master data management, cloud/on-prem/hybrid deployment.
+
+\textbf{Continuous learning:} Analytics feeds model retraining, performance feedback, and incorporation of new data into the AI decision engine.
+
+\section{Motor Underwriting Flow (Simplified)}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.1cm,
+    box/.style={rectangle, draw, rounded corners, minimum width=2.6cm, minimum height=0.7cm, align=center, font=\small},
+    arrow/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[box] (app) {Application};
+\node[box, right=of app] (doc) {Document\\Intelligence};
+\node[box, right=of doc] (score) {Risk Score\\+ Pricing};
+\node[box, right=of score] (route) {STP /\\Review};
+\node[box, right=of route] (bind) {Policy\\Issuance};
+\draw[arrow] (app) -- (doc);
+\draw[arrow] (doc) -- (score);
+\draw[arrow] (score) -- (route);
+\draw[arrow] (route) -- (bind);
+\end{tikzpicture}
+\end{center}
+
+\section{Design Principles for Africa}
+
+\begin{itemize}
+    \item \textbf{Secure} --- Encryption, access control, POPIA compliance
+    \item \textbf{Compliant} --- Regulatory audit trails, fair treatment
+    \item \textbf{Transparent} --- Explainable AI for every non-STP decision
+    \item \textbf{AI-driven} --- Automation with human oversight where risk demands it
+\end{itemize}

@@ -1,0 +1,95 @@
+\chapter{Phoenix Assurance Approach}
+
+\section{Executive Summary}
+
+Phoenix will deliver AI motor underwriting using a \textbf{layered, Africa-ready architecture}: integrate with existing systems, own core ML intellectual property, and meet South African regulatory and fairness requirements.
+
+\section{Business Objectives}
+
+\begin{itemize}
+    \item Median quote time under 2 minutes for STP-eligible motor risks
+    \item Improved loss ratio versus prior-year book
+    \item Measurable pre-bind fraud and misrepresentation detection
+    \item At least 60\% of standard motor applications on straight-through processing (maturity target)
+\end{itemize}
+
+\section{Phoenix Motor Underwriting Workflow}
+
+\begin{enumerate}
+    \item \textbf{Capture} --- Digital application and document upload (mobile-first)
+    \item \textbf{Validate} --- Required fields, ID format, vehicle consistency
+    \item \textbf{Enrich} --- Territory, vehicle valuation, prior Phoenix relationship
+    \item \textbf{Score} --- Composite risk score (rules + ML) and fraud flags
+    \item \textbf{Price} --- Technical premium with actuarial guardrails
+    \item \textbf{Route} --- STP, underwriter, or investigation by configurable thresholds
+    \item \textbf{Decide} --- Human override with reason codes when not STP
+    \item \textbf{Issue} --- PAS integration, billing, customer notifications
+    \item \textbf{Learn} --- Log outcomes for quarterly model refresh
+\end{enumerate}
+
+\section{Risk Bands and Human-in-the-Loop}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}cll@{}}
+\toprule
+\textbf{Band} & \textbf{Example Score} & \textbf{Action} \\
+\midrule
+Low & $< 30$ & Straight-through bind \\
+Medium & $30$--$69$ & Underwriter workbench \\
+High & $\geq 70$ & Mandatory review; possible SIU \\
+\bottomrule
+\end{tabular}
+\caption{Illustrative thresholds (subject to actuarial sign-off)}
+\end{table}
+
+\section{Phased Build vs.\ Buy}
+
+\subsection{Phase 1 (Months 1--4)}
+\begin{itemize}
+    \item Data lake and ETL pipelines
+    \item Document OCR integration
+    \item Rules engine and risk score MVP (DataRobot or Python)
+    \item FRISS or Shift pilot for fraud/trust screening
+    \item PAS API integration
+\end{itemize}
+
+\subsection{Phase 2 (Months 5--9)}
+\begin{itemize}
+    \item Pricing optimization (Earnix evaluation or internal engine)
+    \item Underwriter workbench UI
+    \item STP threshold expansion with governance
+    \item Broker portal embedding
+\end{itemize}
+
+\subsection{Phase 3 (Months 10--18)}
+\begin{itemize}
+    \item Full analytics and model drift program
+    \item Cross-line expansion (home, commercial)
+    \item Optional core modernization assessment
+\end{itemize}
+
+\section{Compliance (South Africa)}
+
+\begin{itemize}
+    \item \textbf{POPIA} --- Lawful processing, consent, minimization
+    \item \textbf{TCF / FAIS} --- Fair customer treatment; clear decline explanations
+    \item \textbf{Fairness} --- Monitor score impact across segments
+    \item \textbf{Audit} --- Model version, input hash, score, approver ID logged immutably
+\end{itemize}
+
+\section{Pilot Design}
+
+\textbf{Scope:} Private motor comprehensive; direct digital plus one broker; 500 applications over 90 days.
+
+\textbf{Success criteria:} STP $\geq 40\%$; zero regulatory complaints; underwriter handling time reduced by 30\%.
+
+\section{Next Steps}
+
+\begin{enumerate}
+    \item Approve Phase 1 budget and steering committee
+    \item Inventory PAS APIs and historical motor claims extract
+    \item Issue RFP: FRISS vs.\ Shift pilot
+    \item Stand up data lake and document intelligence proof of concept
+    \item Train baseline risk model; define STP thresholds with actuarial and compliance
+\end{enumerate}
